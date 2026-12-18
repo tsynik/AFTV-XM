@@ -26,7 +26,7 @@ class PermGrant {
     private static final String CLASS_PERMISSION_STATE
             = "com.android.server.pm.PermissionsState";
 
-    static void init(ClassLoader loader){
+    static void init(ClassLoader loader) {
         if (Build.VERSION.SDK_INT < 23) { // Build.VERSION_CODES.M
             initLP(loader);
         } else {
@@ -41,7 +41,7 @@ class PermGrant {
                 @SuppressWarnings("unchecked")
                 @Override
                 protected void afterHookedMethod(XC_MethodHook.MethodHookParam param)
-                    throws Throwable {
+                        throws Throwable {
                     final String pkgName = (String) XposedHelpers.getObjectField(param.args[0], "packageName");
                     if (pkgName.contentEquals(PermFixer.SRC_PACKAGE)) {
                         Object extras = XposedHelpers.getObjectField(param.args[0], "mExtras");
@@ -60,7 +60,7 @@ class PermGrant {
                 }
             });
         } catch (Throwable t) {
-        // unused
+            // unused
         }
     }
 
@@ -71,8 +71,7 @@ class PermGrant {
             XposedHelpers.findAndHookMethod(pmServiceClass, "grantPermissionsLPw", CLASS_PACKAGE_PARSER_PACKAGE, boolean.class, String.class, new XC_MethodHook() {
                 @SuppressWarnings("unchecked")
                 @Override
-                protected void afterHookedMethod(XC_MethodHook.MethodHookParam param)
-                    throws Throwable {
+                protected void afterHookedMethod(XC_MethodHook.MethodHookParam param) throws Throwable {
                     final String pkgName = (String) XposedHelpers.getObjectField(param.args[0], "packageName");
                     if (pkgName.contentEquals(PermFixer.SRC_PACKAGE)) {
                         final Object extras = XposedHelpers.getObjectField(param.args[0], "mExtras");
@@ -83,7 +82,8 @@ class PermGrant {
                         if (!grantedPerms.contains(PERM_ENABLE_KEYGUARD_FLAGS)) {
                             final Object pmEnableHome = XposedHelpers.callMethod(permissions, "get", PERM_ENABLE_KEYGUARD_FLAGS);
                             XposedHelpers.callMethod(ps, "grantInstallPermission", pmEnableHome);
-                            if (BuildConfig.DEBUG) Log.d(TAG, "### grant " + PERM_ENABLE_KEYGUARD_FLAGS);
+                            if (BuildConfig.DEBUG)
+                                Log.d(TAG, "### grantInstallPermission " + PERM_ENABLE_KEYGUARD_FLAGS);
                         }
                     }
                 }
@@ -94,19 +94,19 @@ class PermGrant {
             XposedHelpers.findAndHookMethod(pmServiceClass, "grantSignaturePermission", String.class, CLASS_PACKAGE_PARSER_PACKAGE, CLASS_BASE_PERMISSION, CLASS_PERMISSION_STATE, new XC_MethodHook() {
                 @SuppressWarnings("unchecked")
                 @Override
-                protected void afterHookedMethod(XC_MethodHook.MethodHookParam param)
-                    throws Throwable {
+                protected void afterHookedMethod(XC_MethodHook.MethodHookParam param) throws Throwable {
                     // if (BuildConfig.DEBUG) Log.d(TAG, "### IN grantSignaturePermission for " + param.args[0]);
                     final String pkgName = (String) XposedHelpers
-                        .getObjectField(param.args[1], "packageName");
+                            .getObjectField(param.args[1], "packageName");
                     if (pkgName.contentEquals(PermFixer.SYS_PACKAGE)) {
-                        if (BuildConfig.DEBUG) Log.d(TAG, "### grantSignaturePermission for " + pkgName);
+                        if (BuildConfig.DEBUG)
+                            Log.d(TAG, "### grantSignaturePermission for " + pkgName);
                         param.setResult(true);
                     }
                 }
             });
         } catch (Throwable t) {
-        // unused
+            // unused
         }
     }
 }
