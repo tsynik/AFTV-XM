@@ -105,7 +105,7 @@ public class FireOSRes implements IXposedHookZygoteInit {
                                     p = decor.getParent();
                                 }
                                 float density = liparam.view.getResources().getDisplayMetrics().density;
-                                int inset = (int) (128 * density + 0.5f); // 96 configurable inset from screen edges
+                                int inset = (int) (160 * density + 0.5f); // 160dp: configurable inset from screen edges
                                 GradientDrawable card = new GradientDrawable();
                                 card.setShape(GradientDrawable.RECTANGLE);
                                 card.setColor(Color.parseColor("#F5000000")); // 95% F22D2F31

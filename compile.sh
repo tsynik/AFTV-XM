@@ -2,7 +2,9 @@
 export PROJ=`pwd`
 export AI="$ANDROID_HOME/platforms/android-19/android.jar"
 
+echo "aapt package -f -m -J $PROJ/src -M $PROJ/AndroidManifest.xml -S $PROJ/res -I $AI"
 aapt package -f -m -J $PROJ/src -M $PROJ/AndroidManifest.xml -S $PROJ/res -I $AI
+echo "aapt package -f -m -J $PROJ/src -M $PROJ/AndroidManifest.xml -S $PROJ/res -I $AI"
 aapt package -f -m -F $PROJ/bin/AFTV-XM.unaligned.apk -M $PROJ/AndroidManifest.xml -S $PROJ/res -A $PROJ/assets -I $AI
 
 rm -rf obj && mkdir -p obj
