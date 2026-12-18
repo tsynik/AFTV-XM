@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'tsynik.xposed.mod.aftv'
+    compileSdk 19
+
+    defaultConfig {
+        minSdk 19
+        targetSdk 19
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    compileOnly files('provided/XposedBridgeApi-82.jar')
+}
