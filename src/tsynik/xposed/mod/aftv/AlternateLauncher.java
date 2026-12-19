@@ -21,6 +21,11 @@ public class AlternateLauncher implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(LoadPackageParam lpparam) throws Throwable {
+        if (lpparam == null || lpparam.packageName == null) {
+            Log.w(TAG, "handleLoadPackage: lpparam or packageName is null, skipping");
+            return;
+        }
+
         // hook KFTV Launcher
         if (lpparam.packageName.equals("com.amazon.tv.launcher")) {
             // force frozenMode in Amazon Launcher
@@ -42,20 +47,32 @@ public class AlternateLauncher implements IXposedHookLoadPackage {
         findAndHookMethod("com.android.server.pm.PackageManagerService", lpparam.classLoader, "chooseBestActivity", Intent.class, String.class, int.class, List.class, int.class, new XC_MethodHook() {
             @Override
             protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                if (param == null || param.args == null || param.args.length < 4) {
+                    Log.w(TAG, "chooseBestActivity: unexpected args, skipping");
+                    return;
+                }
+
+                Object rawQuery = param.args[3];
+                Object rawIntent = param.args[0];
+                if (!(rawQuery instanceof List) || !(rawIntent instanceof Intent)) {
+                    Log.w(TAG, "chooseBestActivity: args[3] or args[0] has unexpected type, skipping");
+                    return;
+                }
+
                 @SuppressWarnings("unchecked")
-                List<ResolveInfo> query = (List<ResolveInfo>) param.args[3];
-                Intent intent = (Intent) param.args[0];
+                List<ResolveInfo> query = (List<ResolveInfo>) rawQuery;
+                Intent intent = (Intent) rawIntent;
+
+                if (query == null || query.isEmpty() || intent == null) {
+                    Log.w(TAG, "chooseBestActivity: query is null/empty or intent is null, skipping");
+                    return;
+                }
+
                 Set<String> categories = intent.getCategories();
                 Bundle extras = intent.getExtras();
                 boolean loadSettings = false;
-                boolean freeze = true;
-                // DEBUG FireOS 6.2.6.8
-                // 0 : com.amazon.tv.launcher.ui.HomeActivity_vNext priority: 950
-                // 1 : com.google.android.leanbacklauncher.MainActivity priority: 2
-                // 2 : com.amazon.firehomestarter.HomeStarterActivity priority: 1
-                // 3 : com.amazon.tv.leanbacklauncher.MainActivity priority: 0
-                // 4 : com.amazon.tv.settings.v2.system.FallbackHome priority: -1000
-                if (BuildConfig.DEBUG) Log.d(TAG, "### I ### " + param.args[0].toString());
+
+                if (BuildConfig.DEBUG) Log.d(TAG, "### I ### " + intent.toString());
                 if (extras != null) {
                     for (String key : extras.keySet()) {
                         if (BuildConfig.DEBUG)
@@ -63,8 +80,10 @@ public class AlternateLauncher implements IXposedHookLoadPackage {
                     }
                 }
                 for (int i = 0; i < query.size(); i++) {
+                    ResolveInfo ri = query.get(i);
+                    if (ri == null || ri.activityInfo == null) continue;
                     if (BuildConfig.DEBUG)
-                        Log.d(TAG, "### " + i + " ### " + query.get(i).activityInfo.name + " priority: " + query.get(i).priority);
+                        Log.d(TAG, "### " + i + " ### " + ri.activityInfo.name + " priority: " + ri.priority);
                 }
 
                 if (Intent.ACTION_MAIN.equals(intent.getAction())
@@ -73,33 +92,47 @@ public class AlternateLauncher implements IXposedHookLoadPackage {
                         && categories.contains(Intent.CATEGORY_HOME)) {
 
                     // Check if we load Settings
-                    if (extras != null && extras.containsKey("navigate_node") && extras.get("navigate_node").equals("l_settings")) {
-                        loadSettings = true;
+                    if (extras != null && extras.containsKey("navigate_node")) {
+                        Object node = extras.get("navigate_node");
+                        if ("l_settings".equals(node)) {
+                            loadSettings = true;
+                        }
                     }
+
                     // Find user launcher index
                     int index = 0;
                     for (int i = 0; i < query.size(); i++) {
-                        if (query.get(i).activityInfo.name.contains("com.tv.leanback.launcher")) {
+                        ResolveInfo ri = query.get(i);
+                        if (ri == null || ri.activityInfo == null || ri.activityInfo.name == null) continue;
+
+                        if (ri.activityInfo.name.contains("com.tv.leanback.launcher")) {
                             index = i;
                             if (BuildConfig.DEBUG)
                                 Log.d(TAG, "### L ### found leanback launcher at index " + index);
                             // break; // allow override with user launcher
                         }
-                        if (query.get(i).priority == 0) {
+                        if (ri.priority == 0) {
                             index = i;
                             if (BuildConfig.DEBUG)
                                 Log.d(TAG, "### L ### found user launcher at index " + index);
                             break;
                         }
                     }
+
                     // If user or leanback launcher found and 1st one is Amazon Launcher
                     // swap them so the user one is used instead
+                    ResolveInfo first = query.get(0);
                     if (index > 0
-                            && query.get(0).activityInfo.name.contains("com.amazon.tv.launcher.ui.HomeActivity")
+                            && first != null
+                            && first.activityInfo != null
+                            && first.activityInfo.name != null
+                            && first.activityInfo.name.contains("com.amazon.tv.launcher.ui.HomeActivity")
                             && !loadSettings) {
                         ResolveInfo userLauncher = query.get(index);
-                        query.set(index, query.get(0));
-                        query.set(0, userLauncher);
+                        if (userLauncher != null) {
+                            query.set(index, first);
+                            query.set(0, userLauncher);
+                        }
                     }
                 }
             }
