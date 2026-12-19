@@ -4,11 +4,18 @@
     <string name="thermal_warning_device_hot">Ваше устройство горячее - не трогайте.</string>
     <string name="thermal_warning_cool_down">Пожалуйста, прекратите использование и дайте устройству остыть.</string>
     <string name="i18n_pn_generic">Устройство</string>
-    <string name="i18n_pn_short">Медиаприставка</string>
-    <string name="i18n_pn_medium">Fire TV Stick 4K</string>
-    <string name="i18n_pn_long">Fire TV Stick 4K</string>
-    <string name="i18n_pn_full">Amazon Fire TV Stick 4K</string>
-    <string name="i18n_pn_generational">Amazon Fire TV Stick 4K (1-е поколение)</string>
+    <string name="i18n_pn_full">Amazon Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_generational">Fire TV Stick 4K Max (1-е поколение)</string>
+    <string name="i18n_pn_long">Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_medium">Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_short">Fire TV</string>
+    <!-- Katniss -->
+    <string name="today">сегодня</string>
+    <string name="weather_card_humidity">осадки %1$d %%</string>
+    <string name="weather_card_wind">ветер %1$d %2$s</string>
+    <!-- others missed (leave to overlay)
+    <string name="def_cod_notif_description">Ваше устройство Fire TV подключено к неподдерживаемому HDMI-концентратору. Это может повлиять на производительность.</string>
+    <string name="def_cod_notif_title">Неподдерживаемый HDMI-концентратор</string>
     <string name="def_datamonitoring_limit_header">Превышен лимит данных 90%</string>
     <string name="def_datamonitoring_warning_reached">Вы использовали %1$s ГБ установленного лимита данных в %2$s ГБ</string>
     <string name="amazonshutdownmessage_power_off_message">Ваш $(pn) выключается</string>
