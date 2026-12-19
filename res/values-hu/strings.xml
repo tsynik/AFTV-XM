@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amazonshutdownmessage_power_off_message">Fire TV Stick 4K Max eszköze kikapcsol</string>
+    <string name="i18n_pn_full">Amazon Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_generational">Fire TV Stick 4K Max [1st Gen]</string>
+    <string name="i18n_pn_generic">Eszköz</string>
+    <string name="i18n_pn_long">Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_medium">Fire TV Stick 4K Max</string>
+    <string name="i18n_pn_short">Fire TV</string>
+</resources>
