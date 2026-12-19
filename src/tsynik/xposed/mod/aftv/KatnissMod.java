@@ -1,6 +1,7 @@
 package tsynik.xposed.mod.aftv;
 
 import android.content.pm.PackageInfo;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.XModuleResources;
@@ -21,6 +22,8 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.callbacks.XC_InitPackageResources;
 import de.robv.android.xposed.callbacks.XC_LayoutInflated;
+import de.robv.android.xposed.XposedHelpers;
+import de.robv.android.xposed.XC_MethodHook;
 
 import java.io.File;
 import java.util.Locale;
@@ -55,6 +58,52 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
             sVersionSupported = true;
         }
         sVersionChecked = true;
+
+        // direct TextColors hack
+        // material_grey_300 #ffe0e0e0
+        // material_grey_400 #ffd7d7d7
+        // material_grey_500 ff8d8d8d
+        // FF555555 -> @color/search_text_color (material_grey_400 #ffd7d7d7)
+        // B2555555 -> @color/search_text_color_70 (b2d7d7d7)
+        // FF888888 (lb_grey) -> @color/search_subtext_color (material_grey_500 ff8d8d8d)
+        try {
+            XC_MethodHook colorHook = new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    Object arg = param.args[0];
+                    if (arg instanceof Integer) {
+                        int color = (Integer) arg;
+                        if (color == 0xFF555555) {
+                            param.args[0] = Color.parseColor("#ffd7d7d7");
+                        } else if (color == 0xB2555555) {
+                            param.args[0] = Color.parseColor("#b2d7d7d7");
+                        } else if (color == 0xFF888888) {
+                            param.args[0] = Color.parseColor("#ff8d8d8d");
+                        }
+                    } else if (arg instanceof android.content.res.ColorStateList) {
+                        android.content.res.ColorStateList csl =
+                                (android.content.res.ColorStateList) arg;
+                        int color = csl.getDefaultColor();
+                        if (color == 0xFF555555) {
+                            param.args[0] = android.content.res.ColorStateList.valueOf(
+                                    Color.parseColor("#ffd7d7d7"));
+                        } else if (color == 0xB2555555) {
+                            param.args[0] = android.content.res.ColorStateList.valueOf(
+                                    Color.parseColor("#b2d7d7d7"));
+                        } else if (color == 0xFF888888) {
+                            param.args[0] = android.content.res.ColorStateList.valueOf(
+                                    Color.parseColor("#ff8d8d8d"));
+                        }
+                    }
+                }
+            };
+            XposedHelpers.findAndHookMethod(TextView.class, "setTextColor",
+                    int.class, colorHook);
+            XposedHelpers.findAndHookMethod(TextView.class, "setTextColor",
+                    android.content.res.ColorStateList.class, colorHook);
+        } catch (Throwable t) {
+            Log.w(TAG, "setTextColor color hooks failed: " + t);
+        }
     }
 
     @Override
@@ -88,44 +137,41 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         // replaceIfExists(resparam, "drawable", "app_icon", modRes.fwd(R.drawable.ic_launcher));
         // ---- background dimmer (static forward)
         // replaceIfExists(resparam, "layout", "search_background", modRes.fwd(R.layout.search_background));
-
         // ---- colors ----
         // 2d2f31: amazon_primary, 1a1a1a: amazon_primarydark,  fda50f: amazon orange
-        replaceIfExists(resparam, "color", "card_bg_background_color", "#f5263239"); // F5 -96%, FA - 98%, FC - 99
+        // F5 -96%, FA - 98%, FC - 99
+        replaceIfExists(resparam, "color", "card_bg_background_color", "#f5263239");
         replaceIfExists(resparam, "color", "card_bg_background_color_opaque", "#ff263239");
         replaceIfExists(resparam, "color", "card_bg_background_color_transparent", "#00263239");
-        replaceIfExists(resparam, "color", "card_grid_text", "#ff303030");
-        replaceIfExists(resparam, "color", "card_light_text", "#ff757575"); // ff757575
-        replaceIfExists(resparam, "color", "card_text", "#ffd7d7d7"); // ff8d8d8d
-        replaceIfExists(resparam, "color", "card_title_text", "#ffeeeeee"); // #ff707070
-        replaceIfExists(resparam, "color", "entity_detail_rating_title_color", "#ffd7d7d7");
-        replaceIfExists(resparam, "color", "lb_background_protection", "#80000000");
-        replaceIfExists(resparam, "color", "search_box_hint_text_color", "#80d7d7d7");
-        replaceIfExists(resparam, "color", "search_item_background_color", "#ff263239"); // ff263239
+        replaceIfExists(resparam, "color", "card_grid_text", "#ff303030"); // material_grey_850 [ff303030]
+        replaceIfExists(resparam, "color", "card_light_text", "#ff757575"); // material_grey_600 [ff757575]
+        replaceIfExists(resparam, "color", "card_text", "#ff8d8d8d"); // material_grey_500 [ff8d8d8d]
+        replaceIfExists(resparam, "color", "card_title_text", "#ff707070"); // material_grey_650 [ff707070]
+        replaceIfExists(resparam, "color", "entity_detail_rating_title_color", "#ffd7d7d7"); // material_grey_400 [ff555555]
+        replaceIfExists(resparam, "color", "lb_background_protection", "#80000000"); // [99000000]
+        replaceIfExists(resparam, "color", "search_box_hint_text_color", "#80d7d7d7"); // [66222222]
+        replaceIfExists(resparam, "color", "search_item_background_color", "#ff263239"); // ff263239 [ffeeeeee]
         // main search panel color
-        replaceIfExists(resparam, "color", "search_overlay_upper_bg_color", "#ff263239"); // ff263239
+        replaceIfExists(resparam, "color", "search_overlay_upper_bg_color", "#ff263239"); // ff263239 [ffeeeeee]
         replaceIfExists(resparam, "color", "search_text_big_hint_color", "#80d7d7d7");
         replaceIfExists(resparam, "color", "search_text_editing_color", "#ffd7d7d7");
         replaceIfExists(resparam, "color", "search_text_pending_color", "#b2d7d7d7");
-        replaceIfExists(resparam, "color", "search_text_primary_color", "#ffe0e0e0");
-        replaceIfExists(resparam, "color", "sport_card_text_dark", "#ffd7d7d7");
-        replaceIfExists(resparam, "color", "sport_card_text_light", "#ff8d8d8d");
+        replaceIfExists(resparam, "color", "search_text_primary_color", "#ffe0e0e0"); // [ff444444]
+        replaceIfExists(resparam, "color", "sport_card_text_dark", "#ffd7d7d7"); // material_grey_400 [ff555555]
+        replaceIfExists(resparam, "color", "sport_card_text_light", "#ff8d8d8d"); // material_grey_500 [ff888888]
         // this is semi-transparent dim over whole screen under search bar
-        replaceIfExists(resparam, "color", "overlay_background", "#90000000"); // CC000000 - 80% black
-
+        replaceIfExists(resparam, "color", "overlay_background", "#90000000"); // [cc000000] - 80% black
         // Colors actually used by search_bar.xml
-//        replaceIfExists(resparam, "color", "search_box_hint_text_color", "#ffe0e0e0");
-//        replaceIfExists(resparam, "color", "search_text_display_color", "#ffe0e0e0");
-//        replaceIfExists(resparam, "color", "search_text_small_query_hint_color", "#80d7d7d7");
-//        replaceIfExists(resparam, "color", "search_text_small_user_action_hint_color", "#ffd7d7d7");
-
+//        replaceIfExists(resparam, "color", "search_box_hint_text_color", "#ffe0e0e0"); [66222222]
+//        replaceIfExists(resparam, "color", "search_text_display_color", "#ffe0e0e0"); [ffeeeeee]
+//        replaceIfExists(resparam, "color", "search_text_small_query_hint_color", "#80d7d7d7"); // [80eeeeee]
+//        replaceIfExists(resparam, "color", "search_text_small_user_action_hint_color", "#ffd7d7d7"); // [ffeeeeee]
         // Theme-referenced colors
 //        replaceIfExists(resparam, "color", "card_text_primary_color", "#ffd7d7d7");
 //        replaceIfExists(resparam, "color", "card_text_primary_color_half_alpha", "#e6d7d7d7");
 //        replaceIfExists(resparam, "color", "card_text_secondary_color", "#ffb0b0b0");
 //        replaceIfExists(resparam, "color", "search_result_text_color", "#ffe0e0e0");
 //        replaceIfExists(resparam, "color", "search_bar_background", "#ff263239");
-
         // ---- dimens ----
         // replaceDimenIfExists(resparam, "abc_switch_padding", 0f, TypedValue.COMPLEX_UNIT_DIP);
         replaceDimenIfExists(resparam, "entity_details_title_big_font", 34f, TypedValue.COMPLEX_UNIT_SP);
