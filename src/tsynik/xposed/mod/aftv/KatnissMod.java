@@ -1,5 +1,6 @@
 package tsynik.xposed.mod.aftv;
 
+import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -11,6 +12,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.text.TextUtils;
 import android.util.Log;
+//import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,7 +51,8 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
     @Override
     public void handleLoadPackage(LoadPackageParam lpparam) throws Throwable {
         if (!lpparam.packageName.equals(T_PACKAGE)) return;
-        try {
+
+        try { // Katniss version check
             int vc = getVersionCodeFromApk(lpparam.appInfo.sourceDir);
             if (BuildConfig.DEBUG)
                 Log.d(TAG, "Got version code " + vc);
@@ -59,14 +62,13 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         }
         sVersionChecked = true;
 
-        // direct TextColors hack
         // material_grey_300 #ffe0e0e0
         // material_grey_400 #ffd7d7d7
         // material_grey_500 ff8d8d8d
         // FF555555 -> @color/search_text_color (material_grey_400 #ffd7d7d7)
         // B2555555 -> @color/search_text_color_70 (b2d7d7d7)
         // FF888888 (lb_grey) -> @color/search_subtext_color (material_grey_500 ff8d8d8d)
-        try {
+        try { // direct TextColors hack
             XC_MethodHook colorHook = new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
@@ -104,6 +106,58 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         } catch (Throwable t) {
             Log.w(TAG, "setTextColor color hooks failed: " + t);
         }
+
+        try { // rounded corners for browse items (bhd)
+            XposedHelpers.findAndHookConstructor(
+                    "bhd",
+                    lpparam.classLoader,
+                    Context.class, int.class,
+                    new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam param) throws Throwable {
+                            ViewGroup vg = (ViewGroup) param.thisObject;
+                            float density = vg.getResources().getDisplayMetrics().density;
+                            // background with rounded corners
+                            GradientDrawable bg = new GradientDrawable();
+                            bg.setShape(GradientDrawable.RECTANGLE);
+                            bg.setColor(Color.parseColor("#ff263239"));
+                            bg.setCornerRadius(3 * density); // 4 dp
+                            vg.setBackground(bg);
+                            // foreground stroke
+                            GradientDrawable fg = new GradientDrawable();
+                            fg.setShape(GradientDrawable.RECTANGLE);
+                            fg.setColor(Color.TRANSPARENT);
+                            fg.setCornerRadius(3 * density); // 4 dp
+                            fg.setStroke((int) (1 * density), Color.parseColor("#05ffffff"));
+                            XposedHelpers.callMethod(vg, "setForeground", fg);
+                            // setClipToOutline is API 21+, not in API 19 android.jar
+                            XposedHelpers.callMethod(vg, "setClipToOutline", true);
+                        }
+                    });
+        } catch (Throwable t) {
+            Log.w(TAG, "bhd constructor hook failed: " + t);
+        }
+
+//        try { // superclass Framelayout, not only for browse items
+//            XposedHelpers.findAndHookConstructor("cz", lpparam.classLoader,
+//                    Context.class, AttributeSet.class, int.class,
+//                    new XC_MethodHook() {
+//                        @Override
+//                        protected void afterHookedMethod(MethodHookParam param) throws Throwable {
+//                            ViewGroup vg = (ViewGroup) param.thisObject;
+//                            float density = vg.getResources().getDisplayMetrics().density;
+//                            GradientDrawable fg = new GradientDrawable();
+//                            fg.setShape(GradientDrawable.RECTANGLE);
+//                            fg.setColor(Color.TRANSPARENT);
+//                            fg.setCornerRadius(4 * density);
+//                            fg.setStroke((int) (1 * density), Color.parseColor("#10ffffff"));
+//                            XposedHelpers.callMethod(vg, "setForeground", fg);
+//                            Log.d(TAG, "cz foreground set: " + fg);
+//                        }
+//                    });
+//        } catch (Throwable t) {
+//            Log.w(TAG, "cz constructor hook failed: " + t);
+//        }
     }
 
     @Override
@@ -148,7 +202,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         replaceIfExists(resparam, "color", "card_text", "#ff8d8d8d"); // material_grey_500 [ff8d8d8d]
         replaceIfExists(resparam, "color", "card_title_text", "#ff707070"); // material_grey_650 [ff707070]
         replaceIfExists(resparam, "color", "entity_detail_rating_title_color", "#ffd7d7d7"); // material_grey_400 [ff555555]
-        replaceIfExists(resparam, "color", "lb_background_protection", "#80000000"); // [99000000]
+        replaceIfExists(resparam, "color", "lb_background_protection", "#90000000"); // [99000000]
         replaceIfExists(resparam, "color", "search_box_hint_text_color", "#80d7d7d7"); // [66222222]
         replaceIfExists(resparam, "color", "search_item_background_color", "#ff263239"); // ff263239 [ffeeeeee]
         // main search panel color
@@ -184,7 +238,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         replaceDimenIfExists(resparam, "search_help_image_max_height", 104f, TypedValue.COMPLEX_UNIT_DIP);
         replaceDimenIfExists(resparam, "search_help_image_max_width", 104f, TypedValue.COMPLEX_UNIT_DIP);
 
-        // add screen backgroud dimmer
+        // add screen backgroud dimmer (same as lb_background_protection)
         int bgLayoutId = resparam.res.getIdentifier("search_background", "layout", T_PACKAGE);
         if (bgLayoutId != 0) {
             resparam.res.hookLayout(T_PACKAGE, "layout", "search_background",
@@ -195,7 +249,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                                 Log.d(TAG, "### layout inflated: search_background");
                             ViewGroup root = (ViewGroup) liparam.view;
                             View dim = new View(liparam.view.getContext());
-                            dim.setBackgroundColor(Color.parseColor("#80000000"));
+                            dim.setBackgroundColor(Color.parseColor("#90000000"));
                             root.addView(dim);
                             ViewGroup.LayoutParams lp = dim.getLayoutParams();
                             lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
