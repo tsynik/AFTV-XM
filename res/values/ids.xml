@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- katniss -->
+    <item name="background_container" type="id" />
+    <item name="bg_1" type="id" />
+    <item name="bg_2" type="id" />
+    <item name="bg_attribution" type="id" />
+</resources>
