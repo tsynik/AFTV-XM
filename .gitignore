@@ -1,10 +1,12 @@
 .classpath
+.gradle
 .idea
 .project
 .DS_Store
 bin
+build
 gen
 obj
-classes.dex
+local.properties
 sign.sh
 src/tsynik/xposed/mod/aftv/R.java
