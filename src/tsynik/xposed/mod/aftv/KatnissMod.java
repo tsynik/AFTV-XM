@@ -1,34 +1,31 @@
 package tsynik.xposed.mod.aftv;
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.XModuleResources;
 import android.content.res.XResources;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.text.TextUtils;
 import android.util.Log;
-//import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-import de.robv.android.xposed.IXposedHookInitPackageResources;
-import de.robv.android.xposed.IXposedHookLoadPackage;
-import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
-import de.robv.android.xposed.IXposedHookZygoteInit;
-import de.robv.android.xposed.callbacks.XC_InitPackageResources;
-import de.robv.android.xposed.callbacks.XC_LayoutInflated;
-import de.robv.android.xposed.XposedHelpers;
-import de.robv.android.xposed.XC_MethodHook;
-
 import java.io.File;
 import java.util.Locale;
+
+import de.robv.android.xposed.IXposedHookInitPackageResources;
+import de.robv.android.xposed.IXposedHookLoadPackage;
+import de.robv.android.xposed.IXposedHookZygoteInit;
+import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XposedHelpers;
+import de.robv.android.xposed.callbacks.XC_InitPackageResources;
+import de.robv.android.xposed.callbacks.XC_LayoutInflated;
+import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
+
+//import android.util.AttributeSet;
 
 public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackageResources, IXposedHookLoadPackage {
     // Target:
@@ -105,26 +102,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
             Log.w(TAG, "setTextColor color hooks failed: " + t);
         }
 
-//        final int PLACEHOLDER_ID = 0x7f0200cb; // R.drawable.ic_search_default
-//        try {
-//            XposedHelpers.findAndHookMethod(
-//                    "com.google.android.katniss.search.view.KatnissRefcountImageView",
-//                    lpparam.classLoader,
-//                    "setImageResource", int.class,
-//                    new XC_MethodHook() {
-//                        @Override
-//                        protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
-//                            int resId = (Integer) param.args[0];
-//                            if (resId == PLACEHOLDER_ID) {
-//                                // param.args[0] = myPlaceholderResId; // другой ресурс
-//                                Log.d(TAG, "KatnissRefcountImageView setImageResource " + resId);
-//                            }
-//                        }
-//                    });
-//        } catch (Throwable t) {
-//            Log.w(TAG, "setImageResource hook failed: " + t);
-//        }
-
         try { // rounded corners for browse items (bhd)
             XposedHelpers.findAndHookConstructor(
                     "bhd",
@@ -155,27 +132,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         } catch (Throwable t) {
             Log.w(TAG, "bhd constructor hook failed: " + t);
         }
-
-//        try { // superclass Framelayout, not only for browse items
-//            XposedHelpers.findAndHookConstructor("cz", lpparam.classLoader,
-//                    Context.class, AttributeSet.class, int.class,
-//                    new XC_MethodHook() {
-//                        @Override
-//                        protected void afterHookedMethod(MethodHookParam param) throws Throwable {
-//                            ViewGroup vg = (ViewGroup) param.thisObject;
-//                            float density = vg.getResources().getDisplayMetrics().density;
-//                            GradientDrawable fg = new GradientDrawable();
-//                            fg.setShape(GradientDrawable.RECTANGLE);
-//                            fg.setColor(Color.TRANSPARENT);
-//                            fg.setCornerRadius(4 * density);
-//                            fg.setStroke((int) (1 * density), Color.parseColor("#10ffffff"));
-//                            XposedHelpers.callMethod(vg, "setForeground", fg);
-//                            Log.d(TAG, "cz foreground set: " + fg);
-//                        }
-//                    });
-//        } catch (Throwable t) {
-//            Log.w(TAG, "cz constructor hook failed: " + t);
-//        }
     }
 
     @Override
@@ -276,7 +232,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                         }
                     });
         }
-
         // make search bar thin
         int layoutId = resparam.res.getIdentifier("search_bar", "layout", T_PACKAGE);
         if (layoutId == 0) {
