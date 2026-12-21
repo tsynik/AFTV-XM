@@ -14,8 +14,6 @@ import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
-import tsynik.xposed.mod.aftv.BuildConfig;
-
 public class AlternateLauncher implements IXposedHookLoadPackage {
     private static final String TAG = "AlternateLauncher";
 

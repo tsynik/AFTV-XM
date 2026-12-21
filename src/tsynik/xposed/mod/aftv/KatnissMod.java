@@ -30,8 +30,6 @@ import de.robv.android.xposed.XC_MethodHook;
 import java.io.File;
 import java.util.Locale;
 
-import tsynik.xposed.mod.aftv.BuildConfig;
-
 public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackageResources, IXposedHookLoadPackage {
     // Target:
     // android:versionCode="7200019"

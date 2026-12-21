@@ -9,8 +9,6 @@ import java.util.Set;
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedHelpers;
 
-import tsynik.xposed.mod.aftv.BuildConfig;
-
 // src: https://raw.githubusercontent.com/Lawiusz/xposed_lockscreen_visualizer/master/app/src/main/java/pl/lawiusz/lockscreenvisualizerxposed/PermGrant.java
 
 class PermGrant {
@@ -66,7 +64,8 @@ class PermGrant {
 
     private static void initMM(ClassLoader loader) {
         try {
-            if (BuildConfig.DEBUG) Log.d(TAG, "### initMM ###");
+            if (BuildConfig.DEBUG)
+                Log.d(TAG, "### initMM ###");
             final Class<?> pmServiceClass = XposedHelpers.findClass(CLASS_PACKAGE_MANAGER_SERVICE, loader);
             XposedHelpers.findAndHookMethod(pmServiceClass, "grantPermissionsLPw", CLASS_PACKAGE_PARSER_PACKAGE, boolean.class, String.class, new XC_MethodHook() {
                 @SuppressWarnings("unchecked")

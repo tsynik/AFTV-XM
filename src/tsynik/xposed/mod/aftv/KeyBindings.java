@@ -19,8 +19,6 @@ import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
-import tsynik.xposed.mod.aftv.BuildConfig;
-
 public class KeyBindings implements IXposedHookZygoteInit, IXposedHookLoadPackage {
     private static final int LONG_PRESS = 0x80000000;
     private static final String TAG = "KeyBindings";

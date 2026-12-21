@@ -14,8 +14,6 @@ import android.widget.TextView;
 import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.callbacks.XC_LayoutInflated;
 
-import tsynik.xposed.mod.aftv.BuildConfig;
-
 public class FireOSRes implements IXposedHookZygoteInit {
     private String MODULE_PATH;
     private static final String TAG = "FireOSRes";
