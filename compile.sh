@@ -1,6 +1,6 @@
 #!/bin/bash
 export PROJ=`pwd`
-export AI="$ANDROID_HOME/platforms/android-19/android.jar"
+export AI="$ANDROID_HOME/platforms/android-22/android.jar"
 
 echo "aapt package -f -m -J $PROJ/src -M $PROJ/AndroidManifest.xml -S $PROJ/res -I $AI"
 aapt package -f -m -J $PROJ/src -M $PROJ/AndroidManifest.xml -S $PROJ/res -I $AI
