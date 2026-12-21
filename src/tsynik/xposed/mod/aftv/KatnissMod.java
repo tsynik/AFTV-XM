@@ -107,6 +107,26 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
             Log.w(TAG, "setTextColor color hooks failed: " + t);
         }
 
+//        final int PLACEHOLDER_ID = 0x7f0200cb; // R.drawable.ic_search_default
+//        try {
+//            XposedHelpers.findAndHookMethod(
+//                    "com.google.android.katniss.search.view.KatnissRefcountImageView",
+//                    lpparam.classLoader,
+//                    "setImageResource", int.class,
+//                    new XC_MethodHook() {
+//                        @Override
+//                        protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+//                            int resId = (Integer) param.args[0];
+//                            if (resId == PLACEHOLDER_ID) {
+//                                // param.args[0] = myPlaceholderResId; // другой ресурс
+//                                Log.d(TAG, "KatnissRefcountImageView setImageResource " + resId);
+//                            }
+//                        }
+//                    });
+//        } catch (Throwable t) {
+//            Log.w(TAG, "setImageResource hook failed: " + t);
+//        }
+
         try { // rounded corners for browse items (bhd)
             XposedHelpers.findAndHookConstructor(
                     "bhd",
@@ -121,13 +141,13 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                             GradientDrawable bg = new GradientDrawable();
                             bg.setShape(GradientDrawable.RECTANGLE);
                             bg.setColor(Color.parseColor("#ff263239"));
-                            bg.setCornerRadius(3 * density); // 4 dp
+                            bg.setCornerRadius(4 * density); // 4 dp
                             vg.setBackground(bg);
                             // foreground stroke
                             GradientDrawable fg = new GradientDrawable();
                             fg.setShape(GradientDrawable.RECTANGLE);
                             fg.setColor(Color.TRANSPARENT);
-                            fg.setCornerRadius(3 * density); // 4 dp
+                            fg.setCornerRadius(4 * density); // 4 dp
                             fg.setStroke((int) (1 * density), Color.parseColor("#05ffffff"));
                             XposedHelpers.callMethod(vg, "setForeground", fg);
                             // setClipToOutline is API 21+, not in API 19 android.jar
@@ -188,7 +208,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         }
 
         // ---- drawable replacement (guarded, since app_icon may be renamed) ----
-        // replaceIfExists(resparam, "drawable", "app_icon", modRes.fwd(R.drawable.ic_launcher));
+        replaceIfExists(resparam, "drawable", "ic_search_default", modRes.fwd(R.drawable.ic_search_default));
         // ---- background dimmer (static forward)
         // replaceIfExists(resparam, "layout", "search_background", modRes.fwd(R.layout.search_background));
         // ---- colors ----
