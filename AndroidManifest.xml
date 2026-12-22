@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="tsynik.xposed.mod.aftv"
-	android:versionCode="16"
-	android:versionName="2.6">
+	android:versionCode="17"
+	android:versionName="2.7">
 
 	<uses-sdk
 		android:minSdkVersion="22"
