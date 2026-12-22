@@ -1,11 +1,14 @@
 package tsynik.xposed.mod.aftv;
 
+import android.annotation.SuppressLint;
+import android.app.AndroidAppHelper;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.XModuleResources;
 import android.content.res.XResources;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.util.Log;
 import android.util.TypedValue;
@@ -26,8 +29,6 @@ import de.robv.android.xposed.callbacks.XC_InitPackageResources;
 import de.robv.android.xposed.callbacks.XC_LayoutInflated;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
-//import android.util.AttributeSet;
-
 public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackageResources, IXposedHookLoadPackage {
     // Target:
     // android:versionCode="7200019"
@@ -35,6 +36,8 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
     private static final String T_PACKAGE = "com.google.android.katniss";
     private static final int T_PACKAGE_VC = 7200019;
     private static final String TAG = "KatnissMod";
+    private static final String YT_PKG = "com.google.android.youtube.tv";
+    private static final String MODULE_PKG = "tsynik.xposed.mod.aftv";
     private static String MODULE_PATH;
     private static volatile boolean sVersionChecked = false;
     private static volatile boolean sVersionSupported = false;
@@ -57,6 +60,18 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
             sVersionSupported = true;
         }
         sVersionChecked = true;
+
+        if (sVersionChecked && sVersionSupported) {
+            Resources modRes = XModuleResources.createInstance(MODULE_PATH, null);
+            int resId = modRes.getIdentifier("youtube", "drawable", MODULE_PKG);
+            Drawable drawable = null;
+            if (resId != 0) {
+                drawable = modRes.getDrawable(resId, null);
+            }
+            hookCacheBle(lpparam.classLoader);
+            hookAddYoutubeSwitch(lpparam.classLoader, drawable);
+            hookHideYoutubeRow(lpparam.classLoader);
+        }
 
         // material_grey_300 #ffe0e0e0
         // material_grey_400 #ffd7d7d7
@@ -143,18 +158,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                                 param.setResult(null); // skip — don't write unstable: key
                             }
                         }
-//                        @Override
-//                        protected void beforeHookedMethod(MethodHookParam param) {
-//                            if (param.args.length == 2 && param.args[0] instanceof String) {
-//                                String pkg = (String) param.args[0];
-//                                int i = (Integer) param.args[1];
-//                                XposedBridge.log(TAG + ": ble.b(" + pkg + ", " + i + ")");
-//                                XposedBridge.log(TAG + ": stack trace:");
-//                                for (StackTraceElement e : new Throwable().getStackTrace()) {
-//                                    XposedBridge.log(TAG + ":   " + e);
-//                                }
-//                            }
-//                        }
                     });
         } catch (Throwable t) {
             Log.w(TAG, "ble constructor hook failed: " + t);
@@ -239,7 +242,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         replaceDimenIfExists(resparam, "search_help_image_max_height", 104f, TypedValue.COMPLEX_UNIT_DIP);
         replaceDimenIfExists(resparam, "search_help_image_max_width", 104f, TypedValue.COMPLEX_UNIT_DIP);
 
-        // add screen backgroud dimmer (same as lb_background_protection)
+        // add screen background dimmer (same as lb_background_protection)
         int bgLayoutId = resparam.res.getIdentifier("search_background", "layout", T_PACKAGE);
         if (bgLayoutId != 0) {
             resparam.res.hookLayout(T_PACKAGE, "layout", "search_background",
@@ -273,11 +276,11 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                             liparam.view.post(new Runnable() {
                                 @Override
                                 public void run() {
+                                    // Position the view in the panel as search_bar_prompt_text_margin_top in XML
                                     View speakPrompt = liparam.view.findViewById(
                                             liparam.res.getIdentifier("speak_prompt", "id", T_PACKAGE));
                                     if (speakPrompt != null) {
                                         float density = liparam.view.getResources().getDisplayMetrics().density;
-                                        // Position the view in the panel as search_bar_prompt_text_margin_top in XML
                                         ViewGroup.MarginLayoutParams lp =
                                                 (ViewGroup.MarginLayoutParams) speakPrompt.getLayoutParams();
                                         lp.topMargin = (int) (64 * density + 0.5f); // 64dp
@@ -287,8 +290,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                                     View logoView = liparam.view.findViewById(
                                             liparam.res.getIdentifier("logo_view", "id", T_PACKAGE));
                                     if (logoView != null) {
-                                        ViewGroup.MarginLayoutParams lp =
-                                                (ViewGroup.MarginLayoutParams) logoView.getLayoutParams();
                                         float density = liparam.view.getResources().getDisplayMetrics().density;
                                         logoView.setTranslationY(-24 * density);
                                     }
@@ -301,7 +302,7 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
 
     private static int getVersionCodeFromApk(String apkPath) {
         try {
-            Class<?> parserCls = Class.forName("android.content.pm.PackageParser");
+            @SuppressLint("PrivateApi") Class<?> parserCls = Class.forName("android.content.pm.PackageParser");
             Object parser = parserCls.newInstance();
             Object pkg = parserCls.getMethod("parsePackage", File.class, int.class)
                     .invoke(parser, new File(apkPath), 0);
@@ -325,7 +326,6 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                     + " in " + T_PACKAGE + " — skipped");
             return;
         }
-
         Object replacement = value;
         if ("color".equals(type) && value instanceof String) {
             try {
@@ -335,12 +335,10 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                 return;
             }
         }
-
         try {
             resparam.res.setReplacement(T_PACKAGE, type, name, replacement);
         } catch (Throwable t) {
-            Log.w(TAG, "setReplacement failed for " + type + "/" + name
-                    + ": " + t);
+            Log.w(TAG, "setReplacement failed for " + type + "/" + name + ": " + t);
         }
     }
 
@@ -364,11 +362,219 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
         try {
             Configuration cfg = res.getConfiguration();
             Locale locale = cfg.locale;
-            return locale != null && "ru".equals(locale.getLanguage()); // without country
-            // return locale != null && "ru".equals(locale.getLanguage()) && "RU".equals(locale.getCountry());
+            return locale != null && "ru".equals(locale.getLanguage());
         } catch (Throwable t) {
             return false;
         }
     }
 
+    /*** YouTube switcher ***/
+    private static volatile Object cachedBle = null;
+
+    private static Object getBleInstance() {
+        return cachedBle;
+    }
+
+    private void hookCacheBle(ClassLoader cl) {
+        try {
+            XposedBridge.hookAllConstructors(XposedHelpers.findClass("biy", cl), new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    try {
+                        if (cachedBle != null) return;
+                        for (Object arg : param.args) {
+                            if (arg != null && "ble".equals(arg.getClass().getName())) {
+                                cachedBle = arg;
+                                if (BuildConfig.DEBUG)
+                                    Log.d(TAG, "cached ble from biy constructor");
+                                break;
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            if (BuildConfig.DEBUG)
+                Log.d(TAG, "hookCacheBle installed");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + ": hookCacheBle failed: " + t);
+        }
+    }
+
+    private void hookAddYoutubeSwitch(ClassLoader cl, Drawable icon) {
+        try {
+            XposedBridge.hookAllMethods(
+                    XposedHelpers.findClass(
+                            "com.google.android.katniss.setting.SearchableAppsPreferenceFragment", cl),
+                    "c", new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam param) {
+                            try {
+                                Object screen = param.args[0];
+                                if (screen == null) return;
+                                Context ctx = AndroidAppHelper.currentApplication();
+                                if (ctx == null) return;
+
+                                Object ble = getBleInstance();
+                                if (ble == null) {
+                                    try {
+                                        Object fBle = XposedHelpers.getObjectField(param.thisObject, "c");
+                                        if (fBle != null) {
+                                            cachedBle = fBle;
+                                            ble = fBle;
+                                        }
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+
+                                // getPreferenceCount() = m()
+                                int count = (Integer) XposedHelpers.callMethod(screen, "m");
+                                for (int i = 0; i < count; i++) {
+                                    // getPreference(int) = a(int)
+                                    Object p = XposedHelpers.callMethod(screen, "a",
+                                            new Class[]{int.class}, i);
+                                    String key = (String) XposedHelpers.getObjectField(p, "s");
+                                    if (YT_PKG.equals(key)) {
+                                        return;
+                                    }
+                                }
+
+                                // Create SwitchPreference
+                                Class<?> switchPrefClass = XposedHelpers.findClass(
+                                        "android.support.v14.preference.SwitchPreference", cl);
+                                Object switchPref = XposedHelpers.newInstance(switchPrefClass, ctx);
+
+                                // Set key (field s)
+                                XposedHelpers.setObjectField(switchPref, "s", YT_PKG);
+
+                                // Set title (method b(CharSequence))
+                                XposedHelpers.callMethod(switchPref, "b", "YouTube");
+
+                                // Set checked (method e(boolean) from TwoStatePreference)
+                                boolean enabled = true;
+                                if (ble != null) {
+                                    enabled = (Boolean) XposedHelpers.callMethod(ble, "c", YT_PKG, 0);
+                                }
+                                XposedHelpers.callMethod(switchPref, "e", enabled);
+
+                                // Set listener (field n)
+                                XposedHelpers.setObjectField(switchPref, "n", param.thisObject);
+
+                                // Set icon (field r = Drawable)
+                                try {
+                                    // Drawable icon = ctx.getPackageManager().getApplicationIcon(YT_PKG);
+                                    if (icon != null) {
+                                        XposedHelpers.setObjectField(switchPref, "r", icon);
+                                        XposedHelpers.setObjectField(switchPref, "q", 0);
+                                    }
+                                } catch (Throwable t) {
+                                    XposedBridge.log(TAG + ": set YouTube icon failed: " + t);
+                                }
+
+                                // Refresh the preference view (b_ = notifyChanged)
+                                try {
+                                    XposedHelpers.callMethod(switchPref, "b_");
+                                } catch (Throwable ignored) {
+                                }
+
+                                // Add to screen (method b(Preference))
+                                Class<?> prefClass = XposedHelpers.findClass(
+                                        "android.support.v7.preference.Preference", cl);
+                                XposedHelpers.callMethod(screen, "b",
+                                        new Class[]{prefClass}, switchPref);
+
+                                if (BuildConfig.DEBUG)
+                                    Log.d(TAG, "added YouTube switch, enabled=" + enabled);
+                            } catch (Throwable t) {
+                                XposedBridge.log(TAG + ": add YouTube switch failed: " + t);
+                            }
+                        }
+                    }
+            );
+            if (BuildConfig.DEBUG)
+                Log.d(TAG, "hookAddYoutubeSwitch installed");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + ": hookAddYoutubeSwitch failed: " + t);
+        }
+    }
+
+    private void hookHideYoutubeRow(ClassLoader cl) {
+        try {
+            final Class<?> gmClass = XposedHelpers.findClass("gm", cl);
+            final Class<?> rvClass = XposedHelpers.findClass(
+                    "android.support.v7.widget.RecyclerView", cl);
+
+            XposedBridge.hookAllMethods(XposedHelpers.findClass("gk", cl), "a",
+                    new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam param) {
+                            try {
+                                if (param.args.length != 2) return;
+                                Object gm = param.args[0];
+                                if (gm == null || !gmClass.isInstance(gm)) return;
+                                Object viewObj = param.args[1];
+                                if (!(viewObj instanceof android.view.View)) return;
+                                android.view.View view = (android.view.View) viewObj;
+
+                                Object gg = XposedHelpers.getObjectField(gm, "k");
+                                if (gg == null) return;
+                                Object ep = XposedHelpers.getObjectField(gg, "b");
+                                if (ep == null) return;
+                                String header = (String) XposedHelpers.getObjectField(ep, "a");
+                                if (!"YouTube".equals(header)) return;
+
+                                Object ble = getBleInstance();
+                                if (ble == null) return;
+                                boolean enabled = (Boolean) XposedHelpers.callMethod(ble, "c", YT_PKG, 0);
+
+                                // Find the RecyclerView item (direct child of RecyclerView)
+                                android.view.View v = view;
+                                android.view.View parent = (android.view.View) v.getParent();
+                                while (parent != null && !rvClass.isInstance(parent)) {
+                                    v = parent;
+                                    parent = (android.view.View) v.getParent();
+                                }
+                                if (v == null || parent == null || !rvClass.isInstance(parent)) {
+                                    if (BuildConfig.DEBUG)
+                                        Log.d(TAG, "YouTube row item view not found");
+                                    return;
+                                }
+
+                                ViewGroup.LayoutParams lp = v.getLayoutParams();
+                                if (lp == null) {
+                                    if (BuildConfig.DEBUG)
+                                        Log.d(TAG, "YouTube row has no LayoutParams");
+                                    return;
+                                }
+
+                                if (!enabled) {
+                                    if (lp.height != 0) {
+                                        if (BuildConfig.DEBUG)
+                                            Log.d(TAG, "collapsing YouTube row, orig height=" + lp.height
+                                                    + " v=" + v.getClass().getName());
+                                        lp.height = 0;
+                                        v.setLayoutParams(lp);
+                                    }
+                                    v.setVisibility(android.view.View.GONE);
+                                } else {
+                                    if (v.getVisibility() == android.view.View.GONE) {
+                                        lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                                        v.setLayoutParams(lp);
+                                        v.setVisibility(android.view.View.VISIBLE);
+                                        if (BuildConfig.DEBUG)
+                                            Log.d(TAG, "restored YouTube row");
+                                    }
+                                }
+                            } catch (Throwable t) {
+                                XposedBridge.log(TAG + ": hide YouTube row failed: " + t);
+                            }
+                        }
+                    }
+            );
+            if (BuildConfig.DEBUG)
+                Log.d(TAG, "hookHideYoutubeRow installed");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + ": hookHideYoutubeRow failed: " + t);
+        }
+    }
 }
