@@ -412,7 +412,9 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                             try {
                                 Object screen = param.args[0];
                                 if (screen == null) return;
-                                Context ctx = AndroidAppHelper.currentApplication();
+                                //Context ctx = AndroidAppHelper.currentApplication();
+                                Object manager = XposedHelpers.getObjectField(param.thisObject, "a");
+                                Context ctx = (Context) XposedHelpers.getObjectField(manager, "a");
                                 if (ctx == null) return;
 
                                 Object ble = getBleInstance();
@@ -459,6 +461,9 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
 
                                 // Set listener (field n)
                                 XposedHelpers.setObjectField(switchPref, "n", param.thisObject);
+
+                                // Follow others
+                                XposedHelpers.setObjectField(switchPref, "w", false);
 
                                 // Set icon (field r = Drawable)
                                 try {
