@@ -20,6 +20,7 @@ import de.robv.android.xposed.IXposedHookInitPackageResources;
 import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_InitPackageResources;
 import de.robv.android.xposed.callbacks.XC_LayoutInflated;
@@ -131,6 +132,32 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                     });
         } catch (Throwable t) {
             Log.w(TAG, "bhd constructor hook failed: " + t);
+        }
+
+        try { // disable writes the unstable counter, or ble.c - the unstable app key check, true if NOT unstable
+            XposedBridge.hookAllMethods(XposedHelpers.findClass("ble", lpparam.classLoader), "b",
+                    new XC_MethodHook() {
+                        @Override
+                        protected void beforeHookedMethod(MethodHookParam param) {
+                            if (param.args.length == 2 && param.args[0] instanceof String) {
+                                param.setResult(null); // skip — don't write unstable: key
+                            }
+                        }
+//                        @Override
+//                        protected void beforeHookedMethod(MethodHookParam param) {
+//                            if (param.args.length == 2 && param.args[0] instanceof String) {
+//                                String pkg = (String) param.args[0];
+//                                int i = (Integer) param.args[1];
+//                                XposedBridge.log(TAG + ": ble.b(" + pkg + ", " + i + ")");
+//                                XposedBridge.log(TAG + ": stack trace:");
+//                                for (StackTraceElement e : new Throwable().getStackTrace()) {
+//                                    XposedBridge.log(TAG + ":   " + e);
+//                                }
+//                            }
+//                        }
+                    });
+        } catch (Throwable t) {
+            Log.w(TAG, "ble constructor hook failed: " + t);
         }
     }
 
