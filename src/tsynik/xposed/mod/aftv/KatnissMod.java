@@ -482,6 +482,9 @@ public class KatnissMod implements IXposedHookZygoteInit, IXposedHookInitPackage
                                 } catch (Throwable ignored) {
                                 }
 
+                                // Place 1st (setOrder)
+                                XposedHelpers.setIntField(switchPref, "o", -1);
+
                                 // Add to screen (method b(Preference))
                                 Class<?> prefClass = XposedHelpers.findClass(
                                         "android.support.v7.preference.Preference", cl);
