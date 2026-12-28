@@ -23,17 +23,115 @@ public class FireOSRes implements IXposedHookZygoteInit {
         // System Wide Resources
         MODULE_PATH = startupParam.modulePath;
         XModuleResources modRes = XModuleResources.createInstance(MODULE_PATH, null);
+        String locale = getSystemLocale();
 
         // Avoid $(pn) strings
-        setStringReplacement(modRes, "amazonshutdownmessage_power_off_message",
-                R.string.amazonshutdownmessage_power_off_message);
+        if (locale != null && locale.startsWith("be")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_be);
+            setStringReplacement(modRes, "def_cod_notif_description",R.string.def_cod_notif_description_be);
+            setStringReplacement(modRes, "def_cod_notif_title",R.string.def_cod_notif_title_be);
+            setStringReplacement(modRes, "def_datamonitoring_limit_header",R.string.def_datamonitoring_limit_header_be);
+            setStringReplacement(modRes, "def_datamonitoring_warning_reached",R.string.def_datamonitoring_warning_reached_be);
+            setStringReplacement(modRes, "input_lock_notif_body",R.string.input_lock_notif_body_be);
+            setStringReplacement(modRes, "input_lock_notif_title",R.string.input_lock_notif_title_be);
+            setStringReplacement(modRes, "input_unlock_notif_title",R.string.input_unlock_notif_title_be);
+            setStringReplacement(modRes, "log_upload_text",R.string.log_upload_text_be);
+            setStringReplacement(modRes, "log_upload_title",R.string.log_upload_title_be);
+            setStringReplacement(modRes, "temperatureobserver_thermalWarningText",R.string.temperatureobserver_thermalWarningText_be);
+            setStringReplacement(modRes, "thermal_warning_cool_down",R.string.thermal_warning_cool_down_be);
+            setStringReplacement(modRes, "thermal_warning_device_hot",R.string.thermal_warning_device_hot_be);
+            setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_be);
+            setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_be);
+            setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_be);
+        } else if (locale != null && locale.startsWith("el")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_el);
+        } else if (locale != null && locale.startsWith("fi")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_fi);
+        } else if (locale != null && locale.startsWith("hu")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_hu);
+        } else if (locale != null && locale.startsWith("ru")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_ru);
+            setStringReplacement(modRes, "def_cod_notif_description",R.string.def_cod_notif_description_ru);
+            setStringReplacement(modRes, "def_cod_notif_title",R.string.def_cod_notif_title_ru);
+            setStringReplacement(modRes, "def_datamonitoring_limit_header",R.string.def_datamonitoring_limit_header_ru);
+            setStringReplacement(modRes, "def_datamonitoring_warning_reached",R.string.def_datamonitoring_warning_reached_ru);
+            setStringReplacement(modRes, "input_lock_notif_body",R.string.input_lock_notif_body_ru);
+            setStringReplacement(modRes, "input_lock_notif_title",R.string.input_lock_notif_title_ru);
+            setStringReplacement(modRes, "input_unlock_notif_title",R.string.input_unlock_notif_title_ru);
+            setStringReplacement(modRes, "log_upload_text",R.string.log_upload_text_ru);
+            setStringReplacement(modRes, "log_upload_title",R.string.log_upload_title_ru);
+            setStringReplacement(modRes, "temperatureobserver_thermalWarningText",R.string.temperatureobserver_thermalWarningText_ru);
+            setStringReplacement(modRes, "thermal_warning_cool_down",R.string.thermal_warning_cool_down_ru);
+            setStringReplacement(modRes, "thermal_warning_device_hot",R.string.thermal_warning_device_hot_ru);
+            setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_ru);
+            setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_ru);
+            setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_ru);
+        } else if (locale != null && locale.startsWith("sl")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_sl);
+        } else if (locale != null && locale.startsWith("uk")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_uk);
+            setStringReplacement(modRes, "def_cod_notif_description",R.string.def_cod_notif_description_uk);
+            setStringReplacement(modRes, "def_cod_notif_title",R.string.def_cod_notif_title_uk);
+            setStringReplacement(modRes, "def_datamonitoring_limit_header",R.string.def_datamonitoring_limit_header_uk);
+            setStringReplacement(modRes, "def_datamonitoring_warning_reached",R.string.def_datamonitoring_warning_reached_uk);
+            setStringReplacement(modRes, "input_lock_notif_body",R.string.input_lock_notif_body_uk);
+            setStringReplacement(modRes, "input_lock_notif_title",R.string.input_lock_notif_title_uk);
+            setStringReplacement(modRes, "input_unlock_notif_title",R.string.input_unlock_notif_title_uk);
+            setStringReplacement(modRes, "log_upload_text",R.string.log_upload_text_uk);
+            setStringReplacement(modRes, "log_upload_title",R.string.log_upload_title_uk);
+            setStringReplacement(modRes, "temperatureobserver_thermalWarningText",R.string.temperatureobserver_thermalWarningText_uk);
+            setStringReplacement(modRes, "thermal_warning_cool_down",R.string.thermal_warning_cool_down_uk);
+            setStringReplacement(modRes, "thermal_warning_device_hot",R.string.thermal_warning_device_hot_uk);
+            setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_uk);
+            setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_uk);
+            setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_uk);
+        } else if (locale != null && locale.startsWith("uz")) {
+            setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_uz);
+            setStringReplacement(modRes, "def_cod_notif_description",R.string.def_cod_notif_description_uz);
+            setStringReplacement(modRes, "def_cod_notif_title",R.string.def_cod_notif_title_uz);
+            setStringReplacement(modRes, "def_datamonitoring_limit_header",R.string.def_datamonitoring_limit_header_uz);
+            setStringReplacement(modRes, "def_datamonitoring_warning_reached",R.string.def_datamonitoring_warning_reached_uz);
+            setStringReplacement(modRes, "input_lock_notif_body",R.string.input_lock_notif_body_uz);
+            setStringReplacement(modRes, "input_lock_notif_title",R.string.input_lock_notif_title_uz);
+            setStringReplacement(modRes, "input_unlock_notif_title",R.string.input_unlock_notif_title_uz);
+            setStringReplacement(modRes, "log_upload_text",R.string.log_upload_text_uz);
+            setStringReplacement(modRes, "log_upload_title",R.string.log_upload_title_uz);
+            setStringReplacement(modRes, "temperatureobserver_thermalWarningText",R.string.temperatureobserver_thermalWarningText_uz);
+            setStringReplacement(modRes, "thermal_warning_cool_down",R.string.thermal_warning_cool_down_uz);
+            setStringReplacement(modRes, "thermal_warning_device_hot",R.string.thermal_warning_device_hot_uz);
+            setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_uz);
+            setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_uz);
+            setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_uz);
+        }
+
         // Fix [unknown device] in fireos-res for el, fi, hu, ru, sl locales
-        setStringReplacement(modRes, "i18n_pn_generic", R.string.i18n_pn_generic);
+        int i18n_pn_generational_resId;
+        int i18n_pn_generic_resId;
+        if (locale != null && locale.startsWith("el")) {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational_el;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic_el;
+        } else if (locale != null && locale.startsWith("fi")) {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational_fi;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic_fi;
+        } else if (locale != null && locale.startsWith("hu")) {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational_hu;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic_hu;
+        } else if (locale != null && locale.startsWith("ru")) {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational_ru;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic_ru;
+        } else if (locale != null && locale.startsWith("sl")) {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational_sl;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic_sl;
+        } else {
+            i18n_pn_generational_resId = R.string.i18n_pn_generational;
+            i18n_pn_generic_resId = R.string.i18n_pn_generic;
+        }
+        setStringReplacement(modRes, "i18n_pn_generic", i18n_pn_generic_resId);
         setStringReplacement(modRes, "i18n_pn_short", R.string.i18n_pn_short);
         setStringReplacement(modRes, "i18n_pn_medium", R.string.i18n_pn_medium);
         setStringReplacement(modRes, "i18n_pn_long", R.string.i18n_pn_long);
         setStringReplacement(modRes, "i18n_pn_full", R.string.i18n_pn_full);
-        setStringReplacement(modRes, "i18n_pn_generational", R.string.i18n_pn_generational);
+        setStringReplacement(modRes, "i18n_pn_generational", i18n_pn_generational_resId);
 
         // Disable Metrics collection
         setBoolReplacement("config_amazonusagestats_record_boot_metric", false);
@@ -151,5 +249,26 @@ public class FireOSRes implements IXposedHookZygoteInit {
         } catch (Throwable t) {
             Log.w(TAG, "bool replacement failed for " + targetName + ": " + t);
         }
+    }
+
+    private String getSystemLocale() {
+        try {
+            Class<?> sp = Class.forName("android.os.SystemProperties");
+            java.lang.reflect.Method get = sp.getMethod("get", String.class);
+            String locale = (String) get.invoke(null, "persist.sys.locale");
+            if (locale != null && !locale.isEmpty()) {
+                return locale; // e.g. "zh-CN", "en-US"
+            }
+            // Fallback: older Android versions may use persist.sys.language/country
+            String lang = (String) get.invoke(null, "persist.sys.language");
+            String country = (String) get.invoke(null, "persist.sys.country");
+            if (lang != null && !lang.isEmpty()) {
+                return country != null && !country.isEmpty()
+                        ? lang + "-" + country : lang;
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "getSystemLocale failed: " + t);
+        }
+        return null;
     }
 }

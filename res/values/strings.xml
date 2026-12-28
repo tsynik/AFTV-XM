@@ -1,15 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AFTV-XM</string>
-    <string name="app_desc">Launcher switcher module and advanced features for Fire OS 7</string>
-    <!-- $(pn) fix -->
+    <string name="app_desc">Launcher switcher module and advanced features for Fire OS 7+</string>
+    <!-- fireos-res $(pn) fix: el fi hu ru sl have [unknown device], be uk uz missing -->
     <string name="amazonshutdownmessage_power_off_message">Your Fire TV Stick 4K Max is Powering Off</string>
+    <string name="amazonshutdownmessage_power_off_message_el">Το Fire TV Stick 4K Max απενεργοποιείται</string>
+    <string name="amazonshutdownmessage_power_off_message_fi">Laitteesi Fire TV Stick 4K Max on sammumassa</string>
+    <string name="amazonshutdownmessage_power_off_message_hu">Fire TV Stick 4K Max eszköze kikapcsol</string>
+    <string name="amazonshutdownmessage_power_off_message_ru">Ваш Fire TV Stick 4K Max выключается</string>
+    <string name="amazonshutdownmessage_power_off_message_sl">Fire TV Stick 4K Max se izklaplja</string>
     <string name="i18n_pn_full">Amazon Fire TV Stick 4K Max</string>
-    <string name="i18n_pn_generational">Fire TV Stick 4K Max [1st Gen]</string>
+    <string name="i18n_pn_generational">Fire TV Stick 4K Max [1st generation]</string>
+    <string name="i18n_pn_generational_el">Fire TV Stick 4K Max [1η γενιά]</string>
+    <string name="i18n_pn_generational_fi">Fire TV Stick 4K Max [1. sukupolvi]</string>
+    <string name="i18n_pn_generational_hu">Fire TV Stick 4K Max [1. generáció]</string>
+    <string name="i18n_pn_generational_ru">Fire TV Stick 4K Max [1-е поколение]</string>
+    <string name="i18n_pn_generational_sl">Fire TV Stick 4K Max [1. generacija]</string>
     <string name="i18n_pn_generic">Device</string>
+    <string name="i18n_pn_generic_el">Συσκευή</string>
+    <string name="i18n_pn_generic_fi">Laite</string>
+    <string name="i18n_pn_generic_hu">Eszköz</string>
+    <string name="i18n_pn_generic_ru">Устройство</string>
+    <string name="i18n_pn_generic_sl">Naprava</string>
     <string name="i18n_pn_long">Fire TV Stick 4K Max</string>
     <string name="i18n_pn_medium">Fire TV Stick 4K Max</string>
     <string name="i18n_pn_short">Fire TV</string>
+    <!-- be -->
+    <string name="amazonshutdownmessage_power_off_message_be">Ваш Fire TV Stick 4K Max выключаецца</string>
+    <string name="def_cod_notif_description_be">Ваша прылада Fire TV падключана да неподтрымліванага HDMI-канцэнтратара. Гэта можа паўплываць на прадукцыйнасць.</string>
+    <string name="def_cod_notif_title_be">Неподтрымліваны HDMI-канцэнтратар</string>
+    <string name="def_datamonitoring_limit_header_be">Перавышаны ліміт даных 90%</string>
+    <string name="def_datamonitoring_warning_reached_be">Вы выкарысталі %1$s ГБ з вашага ліміту даных %2$s ГБ</string>
+    <string name="input_lock_notif_body_be">Гэты тэлевізар заблакаваны галоўнай прыладай.</string>
+    <string name="input_lock_notif_title_be">Блакаванне экрана ўключана</string>
+    <string name="input_unlock_notif_title_be">Бацькоўскае блакаванне выключана</string>
+    <string name="log_upload_text_be">Журналы прылады з тэгам %1$s адпраўляюцца ў Amazon.</string>
+    <string name="log_upload_title_be">Журналяванне прылады</string>
+    <string name="temperatureobserver_thermalWarningText_be">Ваша прылада Fire TV перагрэлася. Дайце ёй астыць, перш чым браць яе ў рукі. Калі ў вас ёсць пытанні, звярніцеся ў службу падтрымкі Amazon.</string>
+    <string name="thermal_warning_cool_down_be">Неадкладна спыніце выкарыстанне і дайце прыладзе астыць.</string>
+    <string name="thermal_warning_device_hot_be">Прылада занадта гарачая. Не дакранайцеся!</string>
+    <string name="troubleshoot_line_1_be">Паспрабуйце паднесці пульт бліжэй да тэлевізара, затым націсніце і ўтрымлівайце кнопку «Дом» на пульце на працягу 10 секунд.</string>
+    <string name="troubleshoot_line_2_be">Калі праблема не знікла, паспрабуйце замяніць батарэйкі. Для атрымання дадатковых парад па ўхіленні непаладак адскануйце QR-код на гэтым экране з дапамогай мабільнай прылады.</string>
+    <string name="troubleshoot_new_title_be">Не ўдаецца выявіць пульт</string>
+    <!-- ru -->
+    <string name="def_cod_notif_description_ru">Ваше устройство Fire TV подключено к неподдерживаемому HDMI-концентратору. Это может повлиять на производительность.</string>
+    <string name="def_cod_notif_title_ru">Неподдерживаемый HDMI-концентратор</string>
+    <string name="def_datamonitoring_limit_header_ru">Превышен лимит данных 90%</string>
+    <string name="def_datamonitoring_warning_reached_ru">Вы использовали %1$s ГБ из вашего лимита данных %2$s ГБ</string>
+    <string name="input_lock_notif_body_ru">Этот телевизор заблокирован головным устройством.</string>
+    <string name="input_lock_notif_title_ru">Блокировка экрана включена</string>
+    <string name="input_unlock_notif_title_ru">Родительская блокировка выключена</string>
+    <string name="log_upload_text_ru">Журналы устройства с тегом %1$s отправляются в Amazon.</string>
+    <string name="log_upload_title_ru">Журналирование устройства</string>
+    <string name="temperatureobserver_thermalWarningText_ru">Ваше устройство Fire TV перегрелось. Дайте ему остыть, прежде чем брать его в руки. Если у вас есть вопросы, обратитесь в службу поддержки Amazon.</string>
+    <string name="thermal_warning_cool_down_ru">Немедленно прекратите использование и дайте устройству остыть.</string>
+    <string name="thermal_warning_device_hot_ru">Устройство слишком горячее. Не прикасайтесь!</string>
+    <string name="troubleshoot_line_1_ru">Попробуйте поднести пульт ближе к телевизору, затем нажмите и удерживайте кнопку «Домой» на пульте в течение 10 секунд.</string>
+    <string name="troubleshoot_line_2_ru">Если проблема не исчезла, попробуйте заменить батарейки. Для получения дополнительных советов по устранению неполадок отсканируйте QR-код на этом экране с помощью мобильного устройства.</string>
+    <string name="troubleshoot_new_title_ru">Не удаётся обнаружить пульт</string>
+    <!-- uk -->
+    <string name="amazonshutdownmessage_power_off_message_uk">Ваш Fire TV Stick 4K Max вимикається</string>
+    <string name="def_cod_notif_description_uk">Ваш пристрій Fire TV підключено до непідтримуваного HDMI-концентратора. Це може вплинути на продуктивність.</string>
+    <string name="def_cod_notif_title_uk">Непідтримуваний HDMI-концентратор</string>
+    <string name="def_datamonitoring_limit_header_uk">Перевищено ліміт даних 90%</string>
+    <string name="def_datamonitoring_warning_reached_uk">Ви використали %1$s ГБ із вашого ліміту даних %2$s ГБ</string>
+    <string name="input_lock_notif_body_uk">Цей телевізор заблоковано головним пристроєм.</string>
+    <string name="input_lock_notif_title_uk">Блокування екрана увімкнено</string>
+    <string name="input_unlock_notif_title_uk">Батьківське блокування вимкнено</string>
+    <string name="log_upload_text_uk">Журнали пристрою з тегом %1$s надсилаються до Amazon.</string>
+    <string name="log_upload_title_uk">Журналювання пристрою</string>
+    <string name="temperatureobserver_thermalWarningText_uk">Ваш пристрій Fire TV перегрівся. Дайте йому охолонути, перш ніж брати його до рук. Якщо у вас є запитання, зверніться до служби підтримки Amazon.</string>
+    <string name="thermal_warning_cool_down_uk">Негайно припиніть використання та дайте пристрою охолонути.</string>
+    <string name="thermal_warning_device_hot_uk">Пристрій занадто гарячий. Не торкайтеся!</string>
+    <string name="troubleshoot_line_1_uk">Спробуйте піднести пульт ближче до телевізора, потім натисніть і утримуйте кнопку «Домівка» на пульті протягом 10 секунд.</string>
+    <string name="troubleshoot_line_2_uk">Якщо проблема не зникла, спробуйте замінити батарейки. Для отримання додаткових порад щодо усунення неполадок відскануйте QR-код на цьому екрані за допомогою мобільного пристрою.</string>
+    <string name="troubleshoot_new_title_uk">Не вдається виявити пульт</string>
+    <!-- uz -->
+    <string name="amazonshutdownmessage_power_off_message_uz">Fire TV Stick 4K Max qurilmangiz o‘chirilmoqda</string>
+    <string name="def_cod_notif_description_uz">Fire TV qurilmangiz qo‘llab-quvvatlanmaydigan HDMI-koncentratoriga ulangan. Bu ishlash unumdorligiga ta’sir qilishi mumkin.</string>
+    <string name="def_cod_notif_title_uz">Qo‘llab-quvvatlanmaydigan HDMI-koncentrator</string>
+    <string name="def_datamonitoring_limit_header_uz">Ma’lumotlar limiti 90% dan oshdi</string>
+    <string name="def_datamonitoring_warning_reached_uz">Siz %2$s GB ma’lumotlar limitingizdan %1$s GB ishlatdingiz</string>
+    <string name="input_lock_notif_body_uz">Bu televizor asosiy qurilma tomonidan bloklangan.</string>
+    <string name="input_lock_notif_title_uz">Ekran blokirovkasi yoqilgan</string>
+    <string name="input_unlock_notif_title_uz">Ota-ona blokirovkasi o‘chirilgan</string>
+    <string name="log_upload_text_uz">%1$s tegi bilan qurilma jurnallari Amazon’ga yuborilmoqda.</string>
+    <string name="log_upload_title_uz">Qurilma jurnallash</string>
+    <string name="temperatureobserver_thermalWarningText_uz">Fire TV qurilmangiz qizib ketdi. Uni qo‘lga olishdan oldin sovushiga ruxsat bering. Savollaringiz bo‘lsa, Amazon qo‘llab-quvvatlash xizmatiga murojaat qiling.</string>
+    <string name="thermal_warning_cool_down_uz">Foydalanishni darhol to‘xtating va qurilmaning sovushiga ruxsat bering.</string>
+    <string name="thermal_warning_device_hot_uz">Qurilma juda issiq. Tegmang!</string>
+    <string name="troubleshoot_line_1_uz">Pultni televizorga yaqinroq olib kelib ko‘ring, so‘ng pultdagi «Uy» tugmasini 10 soniya bosib turing.</string>
+    <string name="troubleshoot_line_2_uz">Muammo hal bo‘lmasa, batareyalarni almashtirib ko‘ring. Qo‘shimcha maslahatlar uchun ushbu ekrandagi QR-kodni mobil qurilma bilan skanerlang.</string>
+    <string name="troubleshoot_new_title_uz">Pult topilmadi</string>
     <!-- Katniss -->
     <string name="today">Today</string>
     <string name="weather_card_humidity">Precip %1$d %%</string>

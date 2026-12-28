@@ -2,8 +2,12 @@ package tsynik.xposed.mod.aftv;
 
 import static de.robv.android.xposed.XposedHelpers.findAndHookMethod;
 
+import android.app.AndroidAppHelper;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+//import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 
@@ -26,14 +30,56 @@ public class AlternateLauncher implements IXposedHookLoadPackage {
 
         // hook KFTV Launcher
         if (lpparam.packageName.equals("com.amazon.tv.launcher")) {
-            // force frozenMode in Amazon Launcher
             findAndHookMethod("com.amazon.tv.GlobalSettings", lpparam.classLoader, "getFrozenMode", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
-                    if (BuildConfig.DEBUG)
-                        Log.i(TAG, "### com.amazon.tv.GlobalSettings ### override getFrozenMode to true");
-                    // FREEZE KFTV
-                    param.setResult(true);
+                    boolean hasUserLauncher = false;
+                    try {
+                        Context ctx = AndroidAppHelper.currentApplication();
+                        if (ctx != null) {
+                            PackageManager pm = ctx.getPackageManager();
+                            Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+                            homeIntent.addCategory(Intent.CATEGORY_HOME);
+
+                            List<ResolveInfo> homes;
+//                            if (Build.VERSION.SDK_INT >= 33) {
+//                                homes = pm.queryIntentActivities(homeIntent,
+//                                        PackageManager.ResolveInfoFlags.of(0));
+//                            } else {
+                                homes = pm.queryIntentActivities(homeIntent, 0);
+//                            }
+
+                            for (ResolveInfo ri : homes) {
+                                if (ri == null || ri.activityInfo == null
+                                        || ri.activityInfo.name == null) continue;
+                                String name = ri.activityInfo.name;
+                                // Ignore the Amazon launcher itself and it's stubs
+                                if (name.contains("com.amazon.tv.launcher") ||
+                                        name.contains("com.amazon.firehomestarter") ||
+                                        name.contains("com.amazon.tv.settings.v2")) continue;
+                                // Found a third-party / user launcher
+                                hasUserLauncher = true;
+                                if (BuildConfig.DEBUG)
+                                    Log.i(TAG, "### found user launcher: " + name
+                                            + " priority=" + ri.priority);
+                                break;
+                            }
+                        } else {
+                            Log.w(TAG, "getFrozenMode: currentApplication() is null");
+                        }
+                    } catch (Throwable t) {
+                        Log.e(TAG, "getFrozenMode: PM query failed", t);
+                    }
+
+                    if (hasUserLauncher) {
+                        if (BuildConfig.DEBUG)
+                            Log.i(TAG, "### getFrozenMode -> true (user launcher present)");
+                        param.setResult(true);
+                    } else {
+                        if (BuildConfig.DEBUG)
+                            Log.i(TAG, "### getFrozenMode -> false (no user launcher)");
+                        param.setResult(false);
+                    }
                 }
             });
         }
