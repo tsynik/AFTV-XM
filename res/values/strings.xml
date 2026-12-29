@@ -42,6 +42,15 @@
     <string name="troubleshoot_line_1_be">Паспрабуйце паднесці пульт бліжэй да тэлевізара, затым націсніце і ўтрымлівайце кнопку «Дом» на пульце на працягу 10 секунд.</string>
     <string name="troubleshoot_line_2_be">Калі праблема не знікла, паспрабуйце замяніць батарэйкі. Для атрымання дадатковых парад па ўхіленні непаладак адскануйце QR-код на гэтым экране з дапамогай мабільнай прылады.</string>
     <string name="troubleshoot_new_title_be">Не ўдаецца выявіць пульт</string>
+    <string name="troubleshoot_title_be">Не ўдаецца выявіць пульт</string>
+    <string name="troubleshoot_line1_be">Паспрабуйце:</string>
+    <string name="troubleshoot_line2_be">• Паднесці пульт бліжэй да Fire TV.</string>
+    <string name="troubleshoot_line3_be">• Націснуць і ўтрымліваць кнопку  на пульце на працягу 10 секунд.</string>
+    <string name="troubleshoot_line4_be">• Уставіць у пульт новыя шчолачныя батарэйкі.</string>
+    <string name="troubleshoot_line5_be">• Адключыць прыладу Fire TV ад сілкавання, пачакаць 5 секунд і падключыць яе зноў.</string>
+    <string name="troubleshoot_line6_be">"Калі пульт усё яшчэ не працуе, скіньце яго налады, адначасова націснуўшы і ўтрымліваючы    на працягу 10 секунд."</string>
+    <string name="troubleshoot_line7_be">Вы таксама можаце выкарыстоўваць праграму Fire TV і галасавое кіраванне для кіравання Fire TV. Націсніце ОК у праграме або скажыце «Select this», каб закрыць паведамленне.</string>
+
     <!-- ru -->
     <string name="def_cod_notif_description_ru">Ваше устройство Fire TV подключено к неподдерживаемому HDMI-концентратору. Это может повлиять на производительность.</string>
     <string name="def_cod_notif_title_ru">Неподдерживаемый HDMI-концентратор</string>
@@ -58,6 +67,15 @@
     <string name="troubleshoot_line_1_ru">Попробуйте поднести пульт ближе к телевизору, затем нажмите и удерживайте кнопку «Домой» на пульте в течение 10 секунд.</string>
     <string name="troubleshoot_line_2_ru">Если проблема не исчезла, попробуйте заменить батарейки. Для получения дополнительных советов по устранению неполадок отсканируйте QR-код на этом экране с помощью мобильного устройства.</string>
     <string name="troubleshoot_new_title_ru">Не удаётся обнаружить пульт</string>
+    <string name="troubleshoot_title_ru">Не удается обнаружить пульт</string>
+    <string name="troubleshoot_line1_ru">Попробуйте:</string>
+    <string name="troubleshoot_line2_ru">• Поднести пульт ближе к Fire TV.</string>
+    <string name="troubleshoot_line3_ru">• Нажать и удерживать кнопку  на пульте в течение 10 секунд.</string>
+    <string name="troubleshoot_line4_ru">• Вставить в пульт новые щелочные батарейки.</string>
+    <string name="troubleshoot_line5_ru">• Отключить устройство Fire TV от питания, подождать 5 секунд и снова подключить его.</string>
+    <string name="troubleshoot_line6_ru">"Если пульт по-прежнему не работает, выполните его сброс, одновременно нажав и удерживая    в течение 10 секунд."</string>
+    <string name="troubleshoot_line7_ru">Вы также можете использовать приложение Fire TV и голосовые команды для управления Fire TV. Нажмите ОК в приложении или скажите «Select this», чтобы закрыть сообщение.</string>
+
     <!-- uk -->
     <string name="amazonshutdownmessage_power_off_message_uk">Ваш Fire TV Stick 4K Max вимикається</string>
     <string name="def_cod_notif_description_uk">Ваш пристрій Fire TV підключено до непідтримуваного HDMI-концентратора. Це може вплинути на продуктивність.</string>
@@ -75,6 +93,15 @@
     <string name="troubleshoot_line_1_uk">Спробуйте піднести пульт ближче до телевізора, потім натисніть і утримуйте кнопку «Домівка» на пульті протягом 10 секунд.</string>
     <string name="troubleshoot_line_2_uk">Якщо проблема не зникла, спробуйте замінити батарейки. Для отримання додаткових порад щодо усунення неполадок відскануйте QR-код на цьому екрані за допомогою мобільного пристрою.</string>
     <string name="troubleshoot_new_title_uk">Не вдається виявити пульт</string>
+    <string name="troubleshoot_title_uk">Не вдається виявити пульт</string>
+    <string name="troubleshoot_line1_uk">Спробуйте:</string>
+    <string name="troubleshoot_line2_uk">• Піднести пульт ближче до Fire TV.</string>
+    <string name="troubleshoot_line3_uk">• Натиснути та утримувати кнопку  на пульті протягом 10 секунд.</string>
+    <string name="troubleshoot_line4_uk">• Вставити в пульт нові лужні батарейки.</string>
+    <string name="troubleshoot_line5_uk">• Відключити пристрій Fire TV від живлення, зачекати 5 секунд і підключити його знову.</string>
+    <string name="troubleshoot_line6_uk">"Якщо пульт усе ще не працює, скиньте його налаштування, одночасно натиснувши та утримуючи    протягом 10 секунд."</string>
+    <string name="troubleshoot_line7_uk">Ви також можете використовувати додаток Fire TV і голосові команди для керування Fire TV. Натисніть ОК у додатку або скажіть «Select this», щоб закрити повідомлення.</string>
+
     <!-- uz -->
     <string name="amazonshutdownmessage_power_off_message_uz">Fire TV Stick 4K Max qurilmangiz o‘chirilmoqda</string>
     <string name="def_cod_notif_description_uz">Fire TV qurilmangiz qo‘llab-quvvatlanmaydigan HDMI-koncentratoriga ulangan. Bu ishlash unumdorligiga ta’sir qilishi mumkin.</string>
@@ -92,6 +119,15 @@
     <string name="troubleshoot_line_1_uz">Pultni televizorga yaqinroq olib kelib ko‘ring, so‘ng pultdagi «Uy» tugmasini 10 soniya bosib turing.</string>
     <string name="troubleshoot_line_2_uz">Muammo hal bo‘lmasa, batareyalarni almashtirib ko‘ring. Qo‘shimcha maslahatlar uchun ushbu ekrandagi QR-kodni mobil qurilma bilan skanerlang.</string>
     <string name="troubleshoot_new_title_uz">Pult topilmadi</string>
+    <string name="troubleshoot_title_uz">Masofadan boshqarish pulti aniqlanmadi</string>
+    <string name="troubleshoot_line1_uz">Quyidagilarni sinab koʻring:</string>
+    <string name="troubleshoot_line2_uz">• Pultni Fire TV qurilmasiga yaqinroq olib kelish.</string>
+    <string name="troubleshoot_line3_uz">• Pultdagi  tugmasini 10 soniya davomida bosib turish.</string>
+    <string name="troubleshoot_line4_uz">• Pultga yangi ishqoriy (alkaline) batareyalar solish.</string>
+    <string name="troubleshoot_line5_uz">• Fire TV qurilmasini tarmoqdan uzib, 5 soniya kutish va uni qayta ulash.</string>
+    <string name="troubleshoot_line6_uz">"Agar pult hali ham ishlamasa,    tugmalarini bir vaqtda 10 soniya bosib turish orqali uni asl holatiga qaytaring."</string>
+    <string name="troubleshoot_line7_uz">Fire TV qurilmasini boshqarish uchun Fire TV ilovasi va ovozli buyruqlardan ham foydalanishingiz mumkin. Yopish uchun ilovada OK tugmasini bosing yoki «Select this» deb ayting.</string>
+
     <!-- Katniss -->
     <string name="today">Today</string>
     <string name="weather_card_humidity">Precip %1$d %%</string>

@@ -43,6 +43,14 @@ public class FireOSRes implements IXposedHookZygoteInit {
             setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_be);
             setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_be);
             setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_be);
+            setStringReplacement(modRes, "troubleshoot_title",R.string.troubleshoot_title_be);
+            setStringReplacement(modRes, "troubleshoot_line1",R.string.troubleshoot_line1_be);
+            setStringReplacement(modRes, "troubleshoot_line2",R.string.troubleshoot_line2_be);
+            setStringReplacement(modRes, "troubleshoot_line3",R.string.troubleshoot_line3_be);
+            setStringReplacement(modRes, "troubleshoot_line4",R.string.troubleshoot_line4_be);
+            setStringReplacement(modRes, "troubleshoot_line5",R.string.troubleshoot_line5_be);
+            setStringReplacement(modRes, "troubleshoot_line6",R.string.troubleshoot_line6_be);
+            setStringReplacement(modRes, "troubleshoot_line7",R.string.troubleshoot_line7_be);
         } else if (locale != null && locale.startsWith("el")) {
             setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_el);
         } else if (locale != null && locale.startsWith("fi")) {
@@ -66,6 +74,14 @@ public class FireOSRes implements IXposedHookZygoteInit {
             setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_ru);
             setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_ru);
             setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_ru);
+            setStringReplacement(modRes, "troubleshoot_title",R.string.troubleshoot_title_ru);
+            setStringReplacement(modRes, "troubleshoot_line1",R.string.troubleshoot_line1_ru);
+            setStringReplacement(modRes, "troubleshoot_line2",R.string.troubleshoot_line2_ru);
+            setStringReplacement(modRes, "troubleshoot_line3",R.string.troubleshoot_line3_ru);
+            setStringReplacement(modRes, "troubleshoot_line4",R.string.troubleshoot_line4_ru);
+            setStringReplacement(modRes, "troubleshoot_line5",R.string.troubleshoot_line5_ru);
+            setStringReplacement(modRes, "troubleshoot_line6",R.string.troubleshoot_line6_ru);
+            setStringReplacement(modRes, "troubleshoot_line7",R.string.troubleshoot_line7_ru);
         } else if (locale != null && locale.startsWith("sl")) {
             setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_sl);
         } else if (locale != null && locale.startsWith("uk")) {
@@ -85,6 +101,14 @@ public class FireOSRes implements IXposedHookZygoteInit {
             setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_uk);
             setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_uk);
             setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_uk);
+            setStringReplacement(modRes, "troubleshoot_title",R.string.troubleshoot_title_uk);
+            setStringReplacement(modRes, "troubleshoot_line1",R.string.troubleshoot_line1_uk);
+            setStringReplacement(modRes, "troubleshoot_line2",R.string.troubleshoot_line2_uk);
+            setStringReplacement(modRes, "troubleshoot_line3",R.string.troubleshoot_line3_uk);
+            setStringReplacement(modRes, "troubleshoot_line4",R.string.troubleshoot_line4_uk);
+            setStringReplacement(modRes, "troubleshoot_line5",R.string.troubleshoot_line5_uk);
+            setStringReplacement(modRes, "troubleshoot_line6",R.string.troubleshoot_line6_uk);
+            setStringReplacement(modRes, "troubleshoot_line7",R.string.troubleshoot_line7_uk);
         } else if (locale != null && locale.startsWith("uz")) {
             setStringReplacement(modRes, "amazonshutdownmessage_power_off_message", R.string.amazonshutdownmessage_power_off_message_uz);
             setStringReplacement(modRes, "def_cod_notif_description",R.string.def_cod_notif_description_uz);
@@ -102,6 +126,14 @@ public class FireOSRes implements IXposedHookZygoteInit {
             setStringReplacement(modRes, "troubleshoot_new_title",R.string.troubleshoot_new_title_uz);
             setStringReplacement(modRes, "troubleshoot_line_1",R.string.troubleshoot_line_1_uz);
             setStringReplacement(modRes, "troubleshoot_line_2",R.string.troubleshoot_line_2_uz);
+            setStringReplacement(modRes, "troubleshoot_title",R.string.troubleshoot_title_uz);
+            setStringReplacement(modRes, "troubleshoot_line1",R.string.troubleshoot_line1_uz);
+            setStringReplacement(modRes, "troubleshoot_line2",R.string.troubleshoot_line2_uz);
+            setStringReplacement(modRes, "troubleshoot_line3",R.string.troubleshoot_line3_uz);
+            setStringReplacement(modRes, "troubleshoot_line4",R.string.troubleshoot_line4_uz);
+            setStringReplacement(modRes, "troubleshoot_line5",R.string.troubleshoot_line5_uz);
+            setStringReplacement(modRes, "troubleshoot_line6",R.string.troubleshoot_line6_uz);
+            setStringReplacement(modRes, "troubleshoot_line7",R.string.troubleshoot_line7_uz);
         }
 
         // Fix [unknown device] in fireos-res for el, fi, hu, ru, sl locales
